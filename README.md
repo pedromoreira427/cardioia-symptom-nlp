@@ -1,25 +1,20 @@
-# FIAP - Faculdade de Informática e Administração Paulista
+# Triagem cardiológica com NLP em português
 
-# CardioIA Fase 2: Diagnóstico Automatizado (IA no Estetoscópio Digital)
+**Lê relatos de pacientes em linguagem natural e apoia a triagem de duas formas: extração de sintomas por regras (com tratamento de negação) e um classificador de risco TF-IDF + scikit-learn, com análise de vieses.**
 
-## 👨‍🎓 Integrante
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-- Pedro Gustavo França Moreira (RM: 568262)
+## ✨ Destaques
 
-## 👩‍🏫 Professores
-
-- Tutor(a): Sabrina Otoni
-- Coordenador(a): André Godoi
-
-## 🎥 Vídeo de demonstração
-
-**Link (YouTube, não listado):** https://youtu.be/W8OxuDwAXto
+- **Ontologia sintoma → doença** com regex de borda de palavra e negação ("não sinto dor no peito" não conta).
+- **Classificador de risco** em `Pipeline` sem vazamento de dados, com validação cruzada de 5 folds (regressão logística, ~79%).
+- **Auditoria de vieses:** falsos negativos perigosos, viés de palavra-chave e palavras fora do vocabulário, documentados com exemplos.
 
 ---
 
 ## 📜 Descrição
 
-Nesta fase o CardioIA ganha um módulo que lê relatos de pacientes escritos em linguagem natural e ajuda na triagem. São duas abordagens complementares:
+Módulo do CardioIA que lê relatos de pacientes escritos em linguagem natural e ajuda na triagem. São duas abordagens complementares:
 
 1. **Parte 1, regras (NLP clássico):** um mapa de conhecimento liga expressões que o paciente usa ("aperto no tórax", "acordo sem ar") a possíveis doenças cardiovasculares. Um script em Python lê os relatos, encontra essas expressões e sugere o diagnóstico mais provável.
 2. **Parte 2, Machine Learning:** uma base de 80 frases rotuladas como "alto risco" ou "baixo risco" é vetorizada com TF-IDF e usada para treinar classificadores do Scikit-learn, simulando um sistema de priorização em pronto atendimento.
@@ -33,7 +28,7 @@ Além do funcionamento, o projeto analisa **onde os modelos erram** e quais **vi
 ## 📁 Estrutura
 
 ```
-cardioia-fase2/
+cardioia-symptom-nlp/
 ├── parte1/
 │   ├── sintomas.txt               # 10 relatos simulados de pacientes
 │   ├── mapa_conhecimento.csv      # sintoma_1 | sintoma_2 | doenca_associada (34 linhas, 7 doenças)
@@ -107,8 +102,8 @@ jupyter notebook
 
 Abra os notebooks dentro de `parte1/` e `parte2/` e execute todas as células (eles leem os arquivos da própria pasta). Ou abra direto no Google Colab, sem instalar nada (*Ambiente de execução > Executar tudo*):
 
-- [Parte 1 no Colab](https://colab.research.google.com/github/pedromoreira427/cardioia-fase2/blob/main/parte1/parte1_extracao.ipynb)
-- [Parte 2 no Colab](https://colab.research.google.com/github/pedromoreira427/cardioia-fase2/blob/main/parte2/parte2_classificador.ipynb)
+- [Parte 1 no Colab](https://colab.research.google.com/github/pedromoreira427/cardioia-symptom-nlp/blob/main/parte1/parte1_extracao.ipynb)
+- [Parte 2 no Colab](https://colab.research.google.com/github/pedromoreira427/cardioia-symptom-nlp/blob/main/parte2/parte2_classificador.ipynb)
 
 ---
 
@@ -117,6 +112,20 @@ Abra os notebooks dentro de `parte1/` e `parte2/` e execute todas as células (e
 - **Ir Além 1, portal React:** [cardioia-portal-react](https://github.com/pedromoreira427/cardioia-portal-react)
 - **Ir Além 2, ECG com MLP:** [ecg-classifier-mlp](https://github.com/pedromoreira427/ecg-classifier-mlp)
 
-## 📋 Licença
+---
 
-Projeto acadêmico desenvolvido para a FIAP, sob licença [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
+## 🎓 Contexto acadêmico
+
+Projeto do curso de Inteligência Artificial da FIAP (CardioIA, Fase 2).
+
+Tutora: Sabrina Otoni · Coordenador: André Godoi
+
+Vídeo de demonstração: https://youtu.be/W8OxuDwAXto
+
+## 👤 Autor
+
+**Pedro Gustavo França Moreira** · [LinkedIn](https://www.linkedin.com/in/pedrogu-moreira) · [GitHub](https://github.com/pedromoreira427)
+
+## 📄 Licença
+
+Código sob licença [MIT](LICENSE).
