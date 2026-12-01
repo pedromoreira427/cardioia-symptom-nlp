@@ -99,8 +99,8 @@ Base pequena, escrita e rotulada por uma pessoa sem formação médica, sem dive
 ## 🔧 Como executar
 
 ```bash
-git clone https://github.com/pedromoreira427/cardioia-fase2.git
-cd cardioia-fase2
+git clone https://github.com/pedromoreira427/cardioia-symptom-nlp.git
+cd cardioia-symptom-nlp
 pip install pandas scikit-learn matplotlib jupyter
 jupyter notebook
 ```
@@ -114,8 +114,8 @@ Abra os notebooks dentro de `parte1/` e `parte2/` e execute todas as células (e
 
 ## 🚀 Ir Além
 
-- **Ir Além 1, portal React:** [pedromoreira-cardioia-portal](https://github.com/pedromoreira427/pedromoreira-cardioia-portal)
-- **Ir Além 2, ECG com MLP:** [cardioia-ecg-mlp](https://github.com/pedromoreira427/cardioia-ecg-mlp)
+- **Ir Além 1, portal React:** [cardioia-portal-react](https://github.com/pedromoreira427/cardioia-portal-react)
+- **Ir Além 2, ECG com MLP:** [ecg-classifier-mlp](https://github.com/pedromoreira427/ecg-classifier-mlp)
 
 ## 📋 Licença
 
